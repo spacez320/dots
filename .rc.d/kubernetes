@@ -14,3 +14,10 @@ kubernetes_get_context() {
     echo $context
   fi
 }
+
+# Retrieve all resources from an API group
+kubernetes_get_api() {
+  kubectl get $(
+    kubectl api-resources --api-group="${1}" -o name | paste -sd, -
+  ) --all-namespaces
+}
